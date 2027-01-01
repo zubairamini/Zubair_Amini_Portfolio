@@ -162,21 +162,17 @@ h3{letter-spacing:-.035em}
 .about-photo{
   display:flex;align-items:flex-end;justify-content:center;
   width:min(100%,440px);height:clamp(300px,29vw,390px);aspect-ratio:auto;
-  position:relative;isolation:isolate;overflow:hidden;border-radius:22px;margin-top:24px;
-  background:radial-gradient(ellipse at 50% 28%,#96c3ff 0%,#588ce0 40%,#1e4e9e 100%);
-  border:1px solid #a7c7f0;box-shadow:0 12px 34px #152f5a20;
-}
-.about-photo::before{
-  content:"";position:absolute;z-index:-1;width:68%;aspect-ratio:1;
-  top:7%;left:16%;border:1px solid #f0f6ff55;border-radius:50%;
-  box-shadow:0 0 0 20px #dbeaff14,0 0 0 40px #dbeaff0b;
+  position:relative;overflow:visible;margin-top:24px;
+  background:transparent;border:0;border-radius:0;box-shadow:none;
 }
 .about-photo img{
-  width:100%;height:96%;object-fit:contain;object-position:center bottom;
-  filter:drop-shadow(0 8px 19px #122e6140);
+  display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;
+  filter:none;
+  /* Blend only the cropped lower edge into the section; preserve the actual face. */
+  mask-image:linear-gradient(to bottom,#000 0%,#000 91%,transparent 100%);
 }
 @media(max-width:760px){
-  .about-photo{width:100%;max-width:440px;height:clamp(300px,90vw,390px);margin-top:21px}
+  .about-photo{width:100%;max-width:440px;height:clamp(280px,85vw,365px);margin-top:21px}
 }
 .about-content .lead{font-size:clamp(1.45rem,2.5vw,2.2rem);line-height:1.25}
 .facts a{color:#1c56ae;text-decoration:underline;text-underline-offset:4px}
