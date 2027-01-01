@@ -445,3 +445,18 @@ h3{letter-spacing:-.035em}
 @media(max-width:1050px){.architecture .module{padding:13px}.architecture-modules{gap:8px}}
 @media(max-width:760px){.feature{grid-template-columns:minmax(0,1fr)}.technology-scene{border-radius:16px}.scene-stage{height:clamp(265px,80vw,365px)}.architecture-modules{grid-template-columns:repeat(2,minmax(0,1fr))}.scene-heading{padding:14px 12px 0}.scene-controls{padding:11px}.scene-controls button{font-size:.72rem;padding:7px 9px}}
 @media(max-width:360px){.scene-heading h4{font-size:.9rem}.scene-selected{font-size:.61rem}.scene-stage{height:250px}}
+
+/* Engineering-led feature: bolder typography, meaningful capability cards. */
+.engineering-heading h2 em{font-style:normal;color:#2860bd}
+.engineering-heading>p{max-width:360px;font-size:1.02rem;line-height:1.65}
+.engineering-feature{background:radial-gradient(ellipse at 86% 15%,#1d4f98 0%,#102d61 37%,#071a36 100%);position:relative}
+.engineering-feature .feature-copy h3{font-size:clamp(2.2rem,4.2vw,4rem);line-height:1.02}
+.engineering-feature .feature-copy>p:not(.eyebrow){line-height:1.72;margin-bottom:20px}
+.engineering-principles{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.engineering-principles span{font:600 .73rem ui-monospace,SFMono-Regular,Consolas,monospace;color:#b8d8ff;border:1px solid #a0c9ff36;border-radius:6px;padding:6px 9px;background:#86b8ff0d}
+.engineering-feature .architecture .module{justify-content:flex-start;gap:8px;min-height:160px}
+.engineering-feature .architecture .module strong{font-size:1.03rem;line-height:1.22}
+.engineering-feature .architecture .module small{margin-top:auto;color:#b6cae4;font-size:.73rem}
+.engineering-feature .architecture .module[aria-pressed=true]{background:linear-gradient(145deg,#236cc77a,#183b7178)}
+.engineering-feature .architecture-output{min-height:118px}
+@media(max-width:760px){.engineering-heading h2{font-size:clamp(2.55rem,9.5vw,4.5rem)}.engineering-feature .architecture .module{min-height:155px}.engineering-feature .architecture .module strong{font-size:.93rem}}

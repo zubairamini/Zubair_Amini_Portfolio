@@ -49,10 +49,10 @@
 // Explore the four layers of an enterprise system.
 (() => {
   const layers = {
-    workflow: {title:"Workflow pipeline", steps:["Request","Validate","Approve","Post"], description:"Business requests pass through rules, approvals and controlled transaction posting."},
-    data: {title:"Data pipeline", steps:["Collect","Validate","Store","Query"], description:"Structured data is validated, stored in relational databases and queried for dependable reporting."},
-    control: {title:"Procurement controls", steps:["Budget","Request","Review","Commit"], description:"Budget checks and approval rules connect purchasing decisions to available allocations."},
-    insights: {title:"Analytics pipeline", steps:["Extract","Model","Measure","Report"], description:"SQL datasets and KPIs provide decision-ready reporting in Power BI and ERPNext."}
+    workflow: {title:"Enterprise solution lifecycle", steps:["Analyze","Design","Implement","Optimize"], description:"Transform business requirements into modular ERP and MIS solutions, with robust workflows, reliable data and sustainable implementation."},
+    control: {title:"Full-stack delivery", steps:["Design","Build","Test","Deploy"], description:"Develop responsive interfaces, secure server-side logic and database-driven applications using Laravel, React and Next.js."},
+    data: {title:"Data engineering lifecycle", steps:["Collect","Validate","Model","Visualize"], description:"Design reliable databases, validate and transform information, and deliver actionable insights through SQL and Power BI."},
+    insights: {title:"Integration & automation", steps:["Connect","Validate","Sync","Monitor"], description:"Connect applications through REST APIs, automate recurring business processes and improve the reliability of information exchange."}
   };
   const buttons = [...document.querySelectorAll('[data-layer]')];
   const title = document.querySelector('#architecture-title');
@@ -173,10 +173,10 @@
   const fallback = document.querySelector('#scene-fallback');
   let w=0,h=0,dpr=1,yaw=-.74,pitch=.63,paused=reduced.matches,visible=true,drag=null,frame=0,last=0,phase=0,selected='workflow';
   const nodes={
-    workflow:{x:-2.25,z:-2.2,name:'ERP & MIS',label:'SERVER',height:1.88},
-    data:{x:2.25,z:-2.2,name:'Data engineering',label:'DATABASE',height:1.8},
-    control:{x:-2.25,z:2.2,name:'Enterprise controls',label:'CONTROLS',height:1.55},
-    insights:{x:2.25,z:2.2,name:'Business intelligence',label:'ANALYTICS',height:1.8}
+    workflow:{x:-2.25,z:-2.2,name:'Enterprise systems',label:'SERVER',height:1.88},
+    data:{x:2.25,z:-2.2,name:'Data engineering & BI',label:'DATABASE',height:1.8},
+    control:{x:-2.25,z:2.2,name:'Full-stack development',label:'APPLICATION',height:1.72},
+    insights:{x:2.25,z:2.2,name:'Integration & automation',label:'API NETWORK',height:1.38}
   };
   const faces=[], board=[], links=[];
   const point=(x,y,z)=>[x,y,z];
@@ -228,21 +228,31 @@
   }
   const d=nodes.data;
   for(let i=0;i<3;i++){cylinder(d.x,.33+i*.43,d.z,.64,.34,'data');cylinder(d.x,.67+i*.43,d.z,.48,.07,'data');}
+  // Application model: a browser-like development workstation.
   const c=nodes.control;
-  box(faces,c.x,.31,c.z,1.06,.84,1.03,navy,'control');
-  box(faces,c.x,.39,c.z-.545,.72,.60,.065,silver,'control');
-  box(faces,c.x,.49,c.z-.59,.19,.29,.03,black,'control');
-  box(faces,c.x,.5,c.z-.62,.11,.1,.045,cyan,'control');
-  box(faces,c.x-.32,1.15,c.z,.17,.46,.28,silver,'control');
-  box(faces,c.x+.32,1.15,c.z,.17,.46,.28,silver,'control');
-  box(faces,c.x,1.54,c.z,.81,.15,.28,light,'control');
+  box(faces,c.x,.31,c.z,.76,.10,.66,silver,'control');
+  box(faces,c.x,.41,c.z,.20,.36,.19,navy,'control');
+  box(faces,c.x,.77,c.z,1.48,.94,.18,silver,'control');
+  box(faces,c.x,.86,c.z-.103,1.30,.76,.035,black,'control');
+  box(faces,c.x,.96,c.z-.126,1.10,.095,.02,cyan,'control');
+  for(let k=0;k<3;k++){
+    const width=[.64,.92,.48][k];
+    box(faces,c.x-.47+width/2,1.12+k*.14,c.z-.128,width,.055,.025,k===1?light:cyan,'control');
+  }
+  // API network model: a gateway with three connected service nodes.
   const a=nodes.insights;
-  [0.50,0.98,1.48].forEach((height,i)=>box(faces,a.x-.43+i*.43,.31,a.z,.30,height,.83,i===2?cyan:(i===1?silver:navy),'insights'));
+  box(faces,a.x,.31,a.z,.67,.83,.67,cyan,'insights');
+  box(faces,a.x,.55,a.z-.35,.40,.18,.04,black,'insights');
+  [[-.58,-.5],[.58,-.5],[0,.65]].forEach(([x,z],i)=>{
+    box(faces,a.x+x,.31,a.z+z,.42,.36+(i%2)*.15,.42,silver,'insights');
+    box(faces,a.x+x,.31,a.z+z,.49,.065,.49,navy,'insights');
+    box(faces,a.x+x/2,.36,a.z+z/2,Math.max(.12,Math.abs(x)),.07,Math.max(.12,Math.abs(z)),light,'insights');
+  });
   function project(v){
     const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
     const x=v[0]*cy-v[2]*sy,z=v[0]*sy+v[2]*cy,y=v[1]-.42;
     const zz=z*cp-y*sp,yy=y*cp+z*sp;
-    const scale=Math.min(w/10.5,h/7.8)*14/(14+zz);
+    const scale=Math.min(w/12.2,h/9.4)*14/(14+zz);
     return [w*.5+x*scale,h*.51-yy*scale,zz];
   }
   function polygon(f){
