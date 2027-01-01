@@ -30,65 +30,6 @@
   if('IntersectionObserver' in window){const links=[...nav.querySelectorAll('a[href^="#"]')];const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(link=>{if(link.hash==='#'+entry.target.id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});}});},{rootMargin:'-20% 0px -55% 0px'});links.forEach(link=>{const section=document.querySelector(link.hash);if(section)observer.observe(section);});}
 })();
 
-// Portrait motion follows real scroll position and reverses on scroll-up.
-(() => {
-  const hero = document.querySelector('.hero--portrait');
-  const scene = document.querySelector('[data-portrait-scene]');
-  if (!hero || !scene || !window.matchMedia) return;
-  const pose = scene.querySelector('[data-pose-src]');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const mobile = matchMedia('(max-width: 760px)');
-  const clamp = n => Math.max(0, Math.min(1, n));
-  let frame = 0, ready = false, requested = false, shifted = false;
-  let progress = 0, target = 0, previous = 0;
-  function measure() {
-    const rect = scene.getBoundingClientRect();
-    target = reduced.matches ? 0 : clamp(mobile.matches
-      ? (window.innerHeight * .60 - rect.top) / Math.max(100, rect.height * .52)
-      : window.scrollY / Math.max(160, rect.height * .30));
-    queue();
-  }
-  function paint(now) {
-    frame = 0;
-    const dt = previous ? Math.min(now - previous, 50) : 16.7;
-    previous = now;
-    progress = reduced.matches ? 0 : progress + (target - progress) * (1 - Math.exp(-dt / 90));
-    if (Math.abs(target - progress) < .002) progress = target;
-    // Smoothstep keeps the start and finish of the movement gentle.
-    const p = progress * progress * (3 - 2 * progress);
-    hero.style.setProperty('--portrait-y', (p * (mobile.matches ? 12 : 58)).toFixed(2) + 'px');
-    hero.style.setProperty('--portrait-turn', (p * -12).toFixed(2) + 'deg');
-    hero.style.setProperty('--portrait-scale', (1 - p * (mobile.matches ? .03 : .18)).toFixed(3));
-    hero.style.setProperty('--portrait-glow', (p * .9).toFixed(3));
-    hero.style.setProperty('--name-y', (p * -46).toFixed(2) + 'px');
-    // Hysteresis avoids flicker when scroll stops near the pose threshold.
-    shifted = !reduced.matches && ready && (shifted ? progress > .35 : progress > .50);
-    hero.classList.toggle('pose-shifted', shifted);
-    if (Math.abs(target - progress) >= .002) queue(); else previous = 0;
-  }
-  function queue() { if (!frame) frame = requestAnimationFrame(paint); }
-  function prepare() {
-    if (reduced.matches || requested || !pose) return;
-    requested = true;
-    pose.addEventListener('load', () => {
-      const activate = () => { ready = true; hero.classList.add('pose-ready'); queue(); };
-      if (pose.decode) pose.decode().then(activate, () => {});
-      else activate();
-    }, {once:true});
-    pose.src = pose.dataset.poseSrc;
-  }
-  function motionChanged() { prepare(); measure(); }
-  window.addEventListener('scroll', measure, {passive:true});
-  window.addEventListener('resize', measure, {passive:true});
-  if (reduced.addEventListener) reduced.addEventListener('change', motionChanged);
-  else if (reduced.addListener) reduced.addListener(motionChanged);
-  // Keep the lead portrait the highest-priority image.
-  if (document.readyState === 'complete') prepare();
-  else window.addEventListener('load', prepare, {once:true});
-  measure();
-})();
-
-
 // Small, non-blocking entrance animations and scroll position feedback.
 (() => {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
