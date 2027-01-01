@@ -97,3 +97,42 @@
   .hero--portrait .hero-bottom {padding-block: 15px;}
 }
 @media(max-width:420px){.hero--portrait h1{font-size:clamp(2.7rem,12vw,3.2rem)}}
+
+
+/* Scroll-linked portrait scene: two cutouts, independent background depth,
+   and a restrained perspective turn. No WebGL or scroll interception. */
+.hero--portrait {
+  --portrait-y: 0px;
+  --portrait-turn: 0deg;
+  --portrait-scale: 1;
+  --portrait-glow: 0;
+  --name-y: 0px;
+}
+.hero--portrait .hero-name { transform: translate3d(0,var(--name-y),0); }
+.hero-portrait { perspective: 1100px; perspective-origin: 50% 45%; overflow: hidden; }
+.portrait-depth {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+  transform: translate3d(0,var(--portrait-y),0) rotateY(var(--portrait-turn)) scale(var(--portrait-scale));
+}
+.hero-portrait .portrait-pose { position: absolute; inset: 0; }
+.portrait-pose--second { opacity: 0; visibility: hidden; }
+.portrait-halo {
+  position: absolute;
+  inset: 12% 8% 4%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #9cc9ff55 0%, transparent 68%);
+  opacity: var(--portrait-glow);
+  transform: translate3d(0,calc(var(--portrait-y) * -.5),0);
+  pointer-events: none;
+}
+.hero--portrait.pose-ready .portrait-pose { transition: opacity .24s ease, visibility .24s; }
+.hero--portrait.pose-ready.pose-shifted .portrait-pose--first { opacity: 0; }
+.hero--portrait.pose-ready.pose-shifted .portrait-pose--second { opacity: 1; visibility: visible; }
+@media (prefers-reduced-motion: reduce) {
+  .hero--portrait .hero-name, .portrait-depth { transform: none; }
+  .hero--portrait .portrait-pose--first { opacity: 1 !important; }
+  .hero--portrait .portrait-pose--second, .portrait-halo { display: none; }
+}
