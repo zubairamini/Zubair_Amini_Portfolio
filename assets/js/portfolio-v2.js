@@ -87,28 +87,23 @@
   if (!toolbar) return;
   const input = toolbar.querySelector('#project-search');
   const buttons = [...toolbar.querySelectorAll('[data-project-filter]')];
-  const groups = [...document.querySelectorAll('[data-project-group]')];
+  const items = [...document.querySelectorAll('[data-project-type]')];
+  const note = document.querySelector('[data-project-note]');
   const result = document.querySelector('#project-results');
   const empty = document.querySelector('[data-project-empty]');
   let filter = 'all';
-  const rows = groups.map(group => ({
-    group, items: [...group.querySelectorAll('.directory-entry, .archive-list li')].map(item => ({
-      item, search: (item.textContent + ' ' + (item.querySelector('a')?.getAttribute('href') || '')).toLowerCase()
-    }))
+  const rows = items.map(item => ({
+    item, search: (item.textContent + ' ' + (item.querySelector('a')?.getAttribute('href') || '')).toLowerCase()
   }));
   function refresh() {
     const query = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     let count = 0;
-    rows.forEach(({group, items}) => {
-      let visible = 0;
-      items.forEach(({item, search}) => {
-        const match = (filter === 'all' || group.dataset.projectGroup === filter) && query.every(word => search.includes(word));
-        item.hidden = !match;
-        if (match) visible++;
-      });
-      group.hidden = visible === 0;
-      count += visible;
+    rows.forEach(({item, search}) => {
+      const match = (filter === 'all' || item.dataset.projectType === filter) && query.every(word => search.includes(word));
+      item.hidden = !match;
+      if (match) count++;
     });
+    if (note) note.hidden = query.length > 0 || !['all','website'].includes(filter);
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.projectFilter === filter)));
     result.textContent = count + (count === 1 ? ' project' : ' projects');
     empty.hidden = count !== 0;

@@ -413,3 +413,11 @@ h3{letter-spacing:-.035em}
 @media(prefers-reduced-motion:reduce){
   .directory-entry,.skill-group,.services-grid article,.architecture .module{transform:none!important}
 }
+
+/* One project directory: the same cards for every project type. */
+.project-overview{max-width:330px;color:var(--muted)}
+.project-overview .text-link{display:inline-block;margin-top:10px}
+.unified-directory .directory-entry{min-height:96px}
+.directory-unlinked{flex:none;color:var(--muted);font-size:.72rem;white-space:nowrap}
+.directory-note[hidden]{display:none!important}
+@media(max-width:760px){.project-overview{margin-top:18px}.unified-directory .directory-entry{min-height:86px}}
