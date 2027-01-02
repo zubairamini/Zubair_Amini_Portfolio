@@ -7,3 +7,48 @@
 @media(max-width:680px){.case-grid,.lab-grid,.study-grid{grid-template-columns:1fr}.impact-grid{gap:8px}.impact-grid article{padding:15px}.lab-card,.case-body{padding:18px}.lab-fields{grid-template-columns:1fr}.study-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.cv-document{margin:0;padding:18px}.study-picker{gap:5px}.study-picker a{font-size:.78rem}.study-grid section{padding:18px}}
 @media(prefers-reduced-motion:reduce){.case-card,.lab-button{transition:none}}
 @media print{.cv-page{background:white}.cv-document{max-width:none;margin:0;padding:0;box-shadow:none}.cv-actions{display:none}}
+
+/* Accessible project UI: explicit foreground/background pairs across all states. */
+.case-card{transition:border-color .2s ease,box-shadow .2s ease}
+.case-card:hover,.case-card:focus-within{border-color:#8eafe6;box-shadow:0 10px 28px #102d6918}
+.case-body{color:#101f37}
+.case-body h3{color:#102142}
+.case-body .case-type{color:#1b4ea6}
+.case-visual-label,.case-visual-foot{color:#e7f0ff}
+.mini-flow span{color:#fff;background:#102d69a6;border-color:#b7d2ff80}
+.case-link{border:1px solid #c5d8f5;border-radius:9px;background:#edf4ff;color:#174691;padding:12px 14px;min-height:44px;text-decoration:none;transition:background .18s,color .18s,border-color .18s}
+.case-link:hover,.case-link:focus-visible{background:#174691;color:#fff;border-color:#174691;text-decoration:none}
+.case-link:active{background:#102d69;color:#fff}
+.case-link:focus-visible,.study-picker a:focus-visible,.study-detail .button:focus-visible,.notes-grid summary:focus-visible{outline:3px solid #2c65b9;outline-offset:3px}
+.study-page{background:#f0f5fc;color:#101f37}
+.study-nav .shell{align-items:center}
+.study-nav a{display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;border-radius:8px;color:#e5efff;font-weight:700;text-decoration:none}
+.study-nav a:hover,.study-nav a:focus-visible{background:#294c83;color:#fff;text-decoration:none}
+.study-nav a:focus-visible{outline:2px solid #b5d3ff;outline-offset:2px}
+.study-picker{display:flex;align-items:stretch;flex-wrap:wrap;gap:9px;padding:0;margin:0 0 28px;position:static;background:transparent}
+.study-picker a{color:#174691;background:#fff;border:1px solid #bbcde8;display:inline-flex;align-items:center;justify-content:center;min-height:44px;line-height:1.3;font-size:.86rem;font-weight:700;padding:10px 16px;white-space:normal;text-decoration:none;transition:background .18s,color .18s,border-color .18s}
+.study-picker a:hover,.study-picker a:focus-visible{color:#102d69;background:#dceaff;border-color:#8aaddf;text-decoration:none}
+.study-picker a[aria-current="page"],.study-picker a[aria-current="page"]:hover,.study-picker a[aria-current="page"]:focus-visible{background:#174691;color:#fff;border-color:#174691}
+.study-head h1{color:#102142}
+.study-head .eyebrow{color:#20539b}
+.study-head .case-tags span,.case-body .case-tags span{color:#173f81;background:#e6effd}
+.study-grid section{color:#101f37;box-shadow:0 3px 12px #102d6908;border-color:#cfdbed}
+.study-grid h2{color:#142f60}
+.study-grid p,.study-grid small{color:#43536b}
+.study-flow span{color:#174691;background:#e6effd;border-color:#a4bfe8}
+.study-detail .button.primary{color:#fff;background:#174691;border:1px solid #174691;box-shadow:0 5px 15px #102d6922}
+.study-detail .button.primary:hover,.study-detail .button.primary:focus-visible{color:#fff;background:#102d69;border-color:#102d69}
+.lab-button{background:#2159b7;color:#fff;min-height:44px}
+.lab-button:hover,.lab-button:focus-visible{background:#19468e;color:#fff}
+.lab-button.secondary-lab{background:#203d68;color:#fff;border-color:#95b1d7}
+.lab-button.secondary-lab:hover:not(:disabled),.lab-button.secondary-lab:focus-visible:not(:disabled){background:#35598a;color:#fff}
+.lab-button:disabled{opacity:1;background:#283b59;color:#b9c6da;border-color:#536987;cursor:not-allowed}
+.lab-card input:focus-visible,.lab-card textarea:focus-visible,.lab-card select:focus-visible,.lab-button:focus-visible{outline:2px solid #b7d4ff;outline-offset:3px}
+.lab-card select option{background:#081b39;color:#fff}
+.workflow-steps li[aria-current="step"]{background:#174691;color:#fff}
+.notes-grid summary{color:#102d69}
+.notes-grid details[open]{border-color:#91b1e4}
+.cv-actions a,.cv-actions button{background:#174691;color:#fff;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.cv-actions a:hover,.cv-actions button:hover,.cv-actions a:focus-visible,.cv-actions button:focus-visible{background:#102d69;color:#fff}
+@media(max-width:680px){.study-picker{gap:7px}.study-picker a{flex:1 1 calc(50% - 7px);padding:8px;font-size:.78rem}.study-nav a{font-size:.85rem;padding-inline:6px}.study-grid section{border-radius:14px}.study-detail .button.primary{width:100%;justify-content:center}.lab-actions .lab-button{flex-grow:1}}
+@media(prefers-reduced-motion:reduce){.case-card,.case-link,.study-picker a{transition:none}}
